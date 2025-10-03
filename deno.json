@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "nodeModulesDir": "auto",
+  "unstable": ["sloppy-imports"],
+  "imports": {
+    "bignumber.js": "npm:bignumber.js@^9.3.1",
+    "hono": "npm:hono@^4.9.9",
+    "reflect-metadata": "npm:reflect-metadata@^0.2.2",
+    "zod": "npm:zod@^3.25.76",
+    "@hono/zod-openapi": "npm:@hono/zod-openapi@^0.18.4",
+    "@scalar/hono-api-reference": "npm:@scalar/hono-api-reference@^0.5.184",
+    "@solana/web3.js": "npm:@solana/web3.js@^1.98.4",
+    "@solana/spl-token": "npm:@solana/spl-token@^0.4.14",
+    "@solana/pay": "npm:@solana/pay@^0.2.6",
+    "@std/testing": "jsr:@std/testing@^1.0.15",
+    "@std/assert": "jsr:@std/assert@^1.0.14",
+    "@/": "./",
+    "@shared/": "./shared/",
+    "@features/": "./features/"
+  },
+  "tasks": {
+    "dev": "deno serve --watch --port 8000 main.ts",
+    "start": "deno serve --port 8000 --parallel main.ts",
+    "test": "DENO_ENV=test deno test --allow-net --allow-env --allow-read",
+    "test:watch": "DENO_ENV=test deno test --allow-net --allow-env --allow-read --watch"
+  },
+  "test": {
+    "include": ["**/*.test.ts", "**/*_test.ts"],
+    "exclude": ["node_modules/"]
+  },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"],
+      "exclude": ["no-sloppy-imports"]
+    }
+  }
+}
