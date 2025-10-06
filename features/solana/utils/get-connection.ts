@@ -1,5 +1,6 @@
 import { clusterApiUrl, type Commitment, Connection } from "@solana/web3.js";
 import type { SolanaNetwork } from "./constants.ts";
+import { ENV_CONFIG } from "@shared/constants";
 
 export interface ConnectionConfig {
   network: SolanaNetwork;
@@ -16,7 +17,7 @@ const DEFAULT_CONFIG: ConnectionConfig = {
 };
 
 const getRpcEndpoint = (network: SolanaNetwork): string => {
-  const customRpcUrl = Deno.env.get("SOLANA_RPC_URL");
+  const customRpcUrl = ENV_CONFIG.SOLANA_RPC_URL;
   if (customRpcUrl) {
     return customRpcUrl;
   }

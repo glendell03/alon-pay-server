@@ -1,13 +1,18 @@
 {
   "compilerOptions": {
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
   },
   "nodeModulesDir": "auto",
   "unstable": ["sloppy-imports"],
   "imports": {
+    "@loskir/styled-qr-code-node": "npm:@loskir/styled-qr-code-node@^1.5.2",
     "bignumber.js": "npm:bignumber.js@^9.3.1",
     "hono": "npm:hono@^4.9.9",
+    "qr-code-styling": "npm:qr-code-styling@^1.9.2",
+    "jsdom": "npm:jsdom@^25.0.1",
     "reflect-metadata": "npm:reflect-metadata@^0.2.2",
     "zod": "npm:zod@^3.25.76",
     "@hono/zod-openapi": "npm:@hono/zod-openapi@^0.18.4",
@@ -22,10 +27,10 @@
     "@features/": "./features/"
   },
   "tasks": {
-    "dev": "deno serve --watch --port 8000 main.ts",
-    "start": "deno serve --port 8000 --parallel main.ts",
-    "test": "DENO_ENV=test deno test --allow-net --allow-env --allow-read",
-    "test:watch": "DENO_ENV=test deno test --allow-net --allow-env --allow-read --watch"
+    "dev": "deno serve --watch --port 8000 --allow-all main.ts",
+    "start": "deno serve --port 8000 --parallel --allow-all main.ts",
+    "test": "DENO_ENV=test deno test --allow-all",
+    "test:watch": "DENO_ENV=test deno test --allow-all --watch"
   },
   "test": {
     "include": ["**/*.test.ts", "**/*_test.ts"],

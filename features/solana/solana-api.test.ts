@@ -3,18 +3,18 @@ import { assertEquals, assertExists } from "@std/assert";
 import { type Stub, stub } from "@std/testing/mock";
 import { Keypair } from "@solana/web3.js";
 import app from "../../main.ts";
-import { SolanaService } from "./solana.service.ts";
+import { SolanaPayService } from "./services/pay.service.ts";
 
 type CreateTransactionStub = Stub<
-  SolanaService,
+  SolanaPayService,
   [account: string, receiverAccount: string, amount: string],
   any
 >;
 
 type GetBlinksDataStub = Stub<
-  SolanaService,
+  SolanaPayService,
   [label: string | null, icon: string | null],
-  Promise<{ label: string | null; icon: string | null }>
+  { label: string | null; icon: string | null }
 >;
 
 describe("Solana Transaction API Endpoints - Mocked Tests", () => {
@@ -28,7 +28,7 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
     mockReceiver = Keypair.generate();
 
     createTransactionStub = stub(
-      SolanaService.prototype,
+      SolanaPayService.prototype,
       "createTransaction",
       () =>
         Promise.resolve({
@@ -38,13 +38,12 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
     );
 
     getBlinksDataStub = stub(
-      SolanaService.prototype,
+      SolanaPayService.prototype,
       "getBlinksData",
-      (label: string | null, icon: string | null) =>
-        Promise.resolve({
-          label,
-          icon,
-        }),
+      (label: string | null, icon: string | null) => ({
+        label,
+        icon,
+      }),
     );
   });
 
@@ -169,7 +168,7 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
       it("should return 400 for invalid sender address", async () => {
         createTransactionStub.restore();
         createTransactionStub = stub(
-          SolanaService.prototype,
+          SolanaPayService.prototype,
           "createTransaction",
           () => Promise.reject(new Error("Invalid sender account address")),
         );
@@ -193,7 +192,7 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
       it("should return 400 for empty sender address", async () => {
         createTransactionStub.restore();
         createTransactionStub = stub(
-          SolanaService.prototype,
+          SolanaPayService.prototype,
           "createTransaction",
           () => Promise.reject(new Error("Invalid sender account address")),
         );
@@ -232,7 +231,7 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
       it("should return 400 for invalid receiver address", async () => {
         createTransactionStub.restore();
         createTransactionStub = stub(
-          SolanaService.prototype,
+          SolanaPayService.prototype,
           "createTransaction",
           () => Promise.reject(new Error("Invalid receiver account address")),
         );
@@ -300,7 +299,7 @@ describe("Solana Transaction API Endpoints - Mocked Tests", () => {
       it("should return 400 for zero amount", async () => {
         createTransactionStub.restore();
         createTransactionStub = stub(
-          SolanaService.prototype,
+          SolanaPayService.prototype,
           "createTransaction",
           () => Promise.reject(new Error("Amount must be a positive number")),
         );

@@ -6,28 +6,13 @@ import { prettyJSON } from "hono/pretty-json";
 import { secureHeaders } from "hono/secure-headers";
 import { timing } from "hono/timing";
 import type { MiddlewareHandler } from "hono";
+import { isTest } from "@shared/constants";
 
-export interface MiddlewareConfig {
-  compress?: {
-    encoding?: "gzip" | "deflate";
-    threshold?: number;
-  };
-  csrf?: {
-    origin?: string | string[] | ((origin: string) => boolean);
-  };
-  prettyJSON?: {
-    space?: number;
-    query?: string;
-  };
-}
-
-export const createMiddleware = (
-  config?: MiddlewareConfig,
-): MiddlewareHandler[] => {
+export const createMiddleware = (): MiddlewareHandler[] => {
   const middleware: MiddlewareHandler[] = [];
 
   // Only enable logger if not in test mode
-  if (Deno.env.get("DENO_ENV") !== "test") {
+  if (!isTest) {
     middleware.push(logger());
   }
 
@@ -35,9 +20,7 @@ export const createMiddleware = (
 
   middleware.push(secureHeaders());
 
-  if (config?.compress !== null) {
-    middleware.push(compress(config?.compress));
-  }
+  middleware.push(compress());
 
   middleware.push(cors({
     origin: "*",
@@ -46,15 +29,9 @@ export const createMiddleware = (
     credentials: true,
   }));
 
-  if (config?.csrf) {
-    middleware.push(csrf(config.csrf));
-  }
+  middleware.push(csrf());
 
-  if (config?.prettyJSON) {
-    middleware.push(prettyJSON(config.prettyJSON));
-  } else {
-    middleware.push(prettyJSON({ space: 2 }));
-  }
+  middleware.push(prettyJSON({ space: 2 }));
 
   return middleware;
 };

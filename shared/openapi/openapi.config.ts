@@ -1,4 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
+import { APP_CONFIG } from "@shared/config/app.config.ts";
+import { isProduction } from "@shared/constants";
 
 export function createOpenAPIApp() {
   return new OpenAPIHono({
@@ -18,14 +20,12 @@ export function createOpenAPIApp() {
   });
 }
 
-const isProduction = Deno.env.get("NODE_ENV") === "production";
-
 export const openAPIConfig = {
   openapi: "3.1.0",
   info: {
-    title: "Alon Pay Server API",
-    version: "1.0.0",
-    description: "API documentation for Alon Pay Server",
+    title: `${APP_CONFIG.name} API`,
+    version: APP_CONFIG.version,
+    description: APP_CONFIG.description,
   },
   servers: isProduction
     ? [
@@ -41,3 +41,32 @@ export const openAPIConfig = {
       },
     ],
 };
+
+export function createFeatureOpenAPIConfig(
+  featureName: string,
+  description: string,
+) {
+  return {
+    openapi: "3.1.0",
+    info: {
+      title: `${
+        featureName.charAt(0).toUpperCase() + featureName.slice(1)
+      } API`,
+      version: APP_CONFIG.version,
+      description: description,
+    },
+    servers: isProduction
+      ? [
+        {
+          url: "https://api-v1.alon-pay.deno.net",
+          description: "Production server",
+        },
+      ]
+      : [
+        {
+          url: "http://localhost:8000",
+          description: "Development server",
+        },
+      ],
+  };
+}
